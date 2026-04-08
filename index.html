@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Denúncias Anônimas - Cidadão Seguro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="bg-navy text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <i class="fas fa-shield-alt text-3xl text-accent"></i>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight">Cidadão Seguro</h1>
+                    <p class="text-xs text-gray-400">Sistema de Denúncias 100% Anônimas</p>
+                </div>
+            </div>
+            <nav class="flex space-x-4 md:space-x-6">
+                <button onclick="showSection('home')" class="hover:text-accent transition font-medium">Início</button>
+                <button onclick="showSection('report')" class="btn-portal py-2 px-4 rounded font-bold transition">Fazer Denúncia</button>
+                <button onclick="showSection('status')" class="btn-portal py-2 px-4 rounded font-bold transition">Consultar Protocolo</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 max-w-5xl">
+        
+        <section id="section-home" class="text-center">
+            <h2 class="text-4xl font-bold mb-6 text-navy">Sua voz é a nossa segurança.</h2>
+            <p class="text-gray-600 mb-12 max-w-2xl mx-auto">Colabore com a sua comunidade de forma segura e organizada. Todas as informações são tratadas com sigilo absoluto.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="card-feature">
+                    <i class="fas fa-user-secret text-4xl text-accent mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Anonimato Total</h3>
+                    <p class="text-sm text-gray-500">Sua identidade nunca será solicitada no processo.</p>
+                </div>
+                <div class="card-feature">
+                    <i class="fas fa-file-contract text-4xl text-accent mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Protocolo Seguro</h3>
+                    <p class="text-sm text-gray-500">Acompanhe o andamento da sua denúncia com um código único.</p>
+                </div>
+                <div class="card-feature">
+                    <i class="fas fa-check-circle text-4xl text-accent mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">Ação Responsável</h3>
+                    <p class="text-sm text-gray-500">Relatos encaminhados diretamente para os órgãos responsáveis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-report" class="step-hidden bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+            <div id="report-content">
+                <h2 class="text-2xl font-bold mb-8 border-b pb-4 text-navy"><i class="fas fa-pen-nib mr-2 text-accent"></i> Nova Denúncia</h2>
+                
+                <div class="mb-10">
+                    <label class="label-step">Passo 1: Tipo de Denúncia</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="input-label">Selecione o Grupo Principal</label>
+                            <select id="main-category" onchange="handleCategoryChange()" class="select-field">
+                                <option value="">Escolha uma opção...</option>
+                                <option value="seguranca">A) Segurança e Violência</option>
+                                <option value="direitos">B) Direitos e Conduta</option>
+                                <option value="meioambiente">C) Meio Ambiente e Bem-Estar</option>
+                                <option value="cidade">D) Cidade e Serviços</option>
+                            </select>
+                        </div>
+                        <div id="sub-category-container" class="step-hidden fade-in">
+                            <label class="input-label">Especifique o Tipo</label>
+                            <select id="sub-category" class="select-field"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <label class="label-step">Passo 2: Localização</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" id="input-bairro" class="input-field" placeholder="Bairro">
+                        <input type="text" id="input-rua" class="input-field" placeholder="Rua / Logradouro">
+                        <input type="text" id="input-ref" class="input-field" placeholder="Ponto de Referência">
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <label class="label-step">Passo 3: Detalhamento</label>
+                    <textarea id="relato" rows="4" class="input-field" placeholder="Descreva os fatos com clareza..."></textarea>
+                </div>
+
+                <div class="mb-10">
+                    <label class="label-step">Passo 4: Evidências (Opcional)</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="upload-box">
+                            <i class="fas fa-image text-gray-400 mb-2"></i>
+                            <span class="text-xs">Fotos</span>
+                            <input type="file" accept="image/*" class="hidden">
+                        </label>
+                        <label class="upload-box">
+                            <i class="fas fa-video text-gray-400 mb-2"></i>
+                            <span class="text-xs">Vídeos</span>
+                            <input type="file" accept="video/*" class="hidden">
+                        </label>
+                        <label class="upload-box">
+                            <i class="fas fa-file-alt text-gray-400 mb-2"></i>
+                            <span class="text-xs">Documentos</span>
+                            <input type="file" accept=".pdf,.doc" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4">
+                    <button onclick="submitReport()" class="btn-portal px-10 py-4 rounded-lg font-bold shadow-lg">
+                        <i class="fas fa-paper-plane mr-2"></i> ENVIAR DENÚNCIA
+                    </button>
+                </div>
+            </div>
+
+            <div id="report-success" class="step-hidden text-center py-12 fade-in">
+                <div class="success-icon">
+                    <i class="fas fa-check text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-navy mb-2">Denúncia Enviada!</h3>
+                <div class="protocol-display">
+                    <span class="text-xs block text-gray-400 uppercase font-bold mb-1">Seu Protocolo:</span>
+                    <span id="display-protocol" class="text-3xl font-mono font-bold text-navy tracking-widest">---</span>
+                </div>
+                <button onclick="location.reload()" class="text-navy hover:text-accent font-bold underline transition">Voltar ao Início</button>
+            </div>
+        </section>
+
+        <section id="section-status" class="step-hidden bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+            <h2 class="text-2xl font-bold mb-8 border-b pb-4 text-navy"><i class="fas fa-search mr-2 text-accent"></i> Acompanhamento</h2>
+            <div class="max-w-md mx-auto mb-10">
+                <div class="flex gap-2">
+                    <input type="text" id="status-protocol-input" class="input-field" placeholder="Ex: DEN-12345678">
+                    <button onclick="checkStatus()" class="btn-portal px-6 py-2 rounded font-bold shadow-md">Consultar</button>
+                </div>
+            </div>
+
+            <div id="status-result" class="step-hidden border rounded-xl overflow-hidden fade-in">
+                <div class="bg-gray-50 p-4 border-b flex justify-between items-center">
+                    <span class="font-bold">Protocolo: <span id="res-protocol" class="text-navy"></span></span>
+                    <span id="res-badge" class="badge-status"></span>
+                </div>
+                <div class="p-8">
+                    <div class="flex flex-col space-y-8" id="timeline">
+                        </div>
+                </div>
+            </div>
+            <div id="status-error" class="step-hidden text-center py-6 text-red-500 font-bold fade-in">Protocolo não localizado.</div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 py-10 border-t mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">&copy; 2024 Portal Cidadão Seguro - Sigilo Absoluto.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
