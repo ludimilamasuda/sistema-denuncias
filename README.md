@@ -1,6 +1,6 @@
 # Sistema de Denúncias Anônimas - Cidadão Seguro
 
-Este é um projeto acadêmico desenvolvido para a disciplina de [Nome da Disciplina], com o objetivo de criar uma interface funcional e intuitiva para o envio de denúncias anônimas, garantindo a segurança e o sigilo do cidadão.
+Este é um projeto acadêmico desenvolvido para a disciplina de Engenharia de Software III, com o objetivo de criar uma interface funcional e intuitiva para o envio de denúncias anônimas, garantindo a segurança e o sigilo do cidadão.
 
 ## Objetivo do Projeto
 Permitir que cidadãos façam denúncias de irregularidades e crimes com segurança, sem a necessidade de identificação, de forma organizada e responsável, facilitando o encaminhamento para os órgãos competentes.
